@@ -38,6 +38,8 @@ a{color:var(--teal-ink)}
 .wrap{max-width:760px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px;flex-wrap:wrap}
 .who{font-size:15px;color:var(--muted)} .who b{color:var(--ink)}
+.topreset{margin-inline-start:auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;min-height:30px}
+.topreset:hover{border-color:var(--teal);color:var(--teal-ink)}
 .skipsheet{text-align:center;margin:26px 0 0;font-size:13px}
 .skipsheet a{color:var(--muted);text-decoration:underline;padding:10px 8px;display:inline-block}
 .lang{display:flex;gap:6px;margin:0 0 8px}
@@ -164,6 +166,7 @@ html[dir="rtl"] .help .btn{margin:4px 0 4px 8px}
 <div class="wrap" id="wrap">
   <div class="top">
     <div class="who"><b>Trevor Wheeler</b> &middot; <span id="whoTitle"></span></div>
+    <button class="topreset" id="topReset" type="button" hidden>&#8634; <span id="topResetTx">Start over</span></button>
   </div>
   <div class="lang" id="lang" role="group" aria-label="Language">
     <button data-lg="en">English</button><button data-lg="es">Espa&ntilde;ol</button><button data-lg="he">&#1506;&#1489;&#1512;&#1497;&#1514;</button>
@@ -313,6 +316,7 @@ const isRTL=()=>LANG==="he";
 function applyLang(){
   document.documentElement.lang=LANG; document.documentElement.dir=isRTL()?"rtl":"ltr";
   $("#whoTitle").textContent=t("title");
+  $("#topResetTx").textContent=t("restart"); $("#topReset").hidden=!DATA||S.step===0;
   document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lg===LANG));
 }
 
@@ -610,7 +614,7 @@ function results(app){
   app.querySelectorAll("[data-noready]").forEach(b=>b.onclick=()=>{S.ready=false;render();});
   app.querySelectorAll("[data-nodrops]").forEach(b=>b.onclick=()=>{S.dropsOnly=false;render();});
   app.querySelectorAll("[data-sg]").forEach(b=>b.onclick=()=>{sg[+b.dataset.sg].fn();render();});
-  const rs=n=>{const e=$(n);if(e)e.onclick=()=>{S.sel.clear();S.budget=null;S.cash=false;S.mode="pay";S.sort="soon";S.beds=0;S.sqft=0;S.fl=0;S.when=0;S.dropsOnly=false;S.ready=false;S.q="";S.vax=false;S.shown={};S.allShown=40;S.commShown=6;go(0);};};
+  const rs=n=>{const e=$(n);if(e)e.onclick=startOver;};
   rs("#restart");rs("#restart2");
   app.querySelectorAll("[data-vw]").forEach(b=>b.onclick=()=>{S.view=b.dataset.vw;render();});
   const dc=$("#dropsChip"); if(dc)dc.onclick=()=>{S.dropsOnly=!S.dropsOnly;S.commShown=6;render();};
@@ -729,7 +733,9 @@ function applyShared(){
   }catch(e){return false;}
 }
 
+function startOver(){S.sel.clear();S.budget=null;S.cash=false;S.mode="pay";S.sort="soon";S.beds=0;S.sqft=0;S.fl=0;S.when=0;S.dropsOnly=false;S.ready=false;S.q="";S.vax=false;S.view="comm";S.shown={};S.allShown=40;S.commShown=6;if(location.hash)try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}go(0);}
 /* ---------- start ---------- */
+$("#topReset").onclick=()=>{track("start-over-top");startOver();};
 document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{LANG=b.dataset.lg;try{localStorage.setItem("nhf-lang",LANG);}catch(e){} render();});
 applyLang();
 fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{initData(d);applyShared();render();track("visit");}).catch(()=>{$("#app").innerHTML='<p class="status">'+esc(t("loaderr"))+'</p>';});
