@@ -56,6 +56,7 @@ h2{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:4px 0 8px;font-weight:
 .incent .ih{display:block;font-size:17px;font-weight:900}
 .incent ul{margin:6px 0 2px;padding-inline-start:20px;font-size:15px;font-weight:400;line-height:1.4}
 .incent li{margin:2px 0}
+.incent .callnow{display:inline-block;margin-top:8px;background:#111;color:#fff;text-decoration:none;font-size:17px;font-weight:800;padding:10px 18px;border-radius:999px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:0 26px;border-radius:14px;border:2px solid transparent;font-weight:900;font-size:19px;text-decoration:none}
 .btn.primary{background:var(--navy);color:var(--navy-ink)}
 .btn.primary:hover{filter:brightness(1.12)}
@@ -405,6 +406,8 @@ function go(n){S.step=n;render();window.scrollTo({top:0});}
 const arrow=()=>isRTL()?"&larr;":"&rarr;";
 const incentBar=()=>{
   if(!DATA||!DATA.incent)return'';
+  {const nm=CONTACT.name.split(" ")[0], es=LANG==="es";
+   return '<div class="incent"><b class="ih">'+esc(es?"Llame a "+nm+" para conocer los incentivos":"Call "+nm+" for incentives")+'</b><a class="callnow" href="tel:+18307437270" dir="ltr">&#128222; '+esc(es?"Llamar ahora":"Call now")+' &middot; '+CONTACT.phone+'</a></div>';}
   let items=DATA.incent.split(/\s+[-–—]\s+/).map(x=>x.trim()).filter(Boolean), title=t("incent");
   const MON="jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
   const re=/^(?:(?:good|now|valid|available)\s+)*(?:through|thru|until|till|ends?|to)\s+(?:(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?|([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?)\.?$/i;
