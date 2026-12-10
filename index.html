@@ -116,7 +116,7 @@ form.srch .btn{width:auto;flex:none;padding:0 20px;min-height:52px}
 .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:16px 0}
 .toolbar select{border:2px solid var(--line);background:var(--surface);border-radius:12px;min-height:48px;padding:0 12px;font-size:16px;font-weight:700}
 .comm{margin:0 0 16px;overflow:hidden}
-.comm header{padding:16px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--teal-soft);border-bottom:1px solid var(--line)}
+.comm header{padding:12px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--teal-soft);border-bottom:1px solid var(--line)}
 .tag.usda{background:#B9DAF7;color:#0A3A6E;font-size:13px;vertical-align:middle;white-space:nowrap}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.usda{background:#1E3D5C;color:#A8D3FA}}
 :root[data-theme="dark"] .tag.usda{background:#1E3D5C;color:#A8D3FA}
@@ -125,6 +125,7 @@ form.srch .btn{width:auto;flex:none;padding:0 20px;min-height:52px}
 :root[data-theme="dark"] .tag.low{background:#4A2E14;color:#FFC48A}
 .est{font-size:12px;color:var(--muted);font-weight:400}
 .clink{font-size:15px;font-weight:700;display:inline-block;margin-top:4px}
+.comm .meta .clink{margin-top:0;white-space:nowrap}
 .comm h3{margin:0;font-size:21px;font-weight:900}
 .comm .meta{font-size:15px;color:var(--muted)}
 .comm .rng{text-align:end;font-size:15px;color:var(--teal-ink);font-weight:700}
@@ -144,6 +145,12 @@ html[dir="rtl"] .home .addr{text-align:right}
 .tag.drop{background:var(--drop-soft);color:var(--drop);margin:0;font-size:14px;padding:3px 12px}
 .home .btn.cardbtn{min-height:34px;padding:0 10px;font-size:13px;font-weight:700;width:auto;margin-inline-start:auto;gap:5px;background:none;border:1px solid transparent;border-radius:8px;color:var(--muted)}
 .home .btn.cardbtn:hover{border-color:var(--line);color:var(--ink)}
+.home .acts{display:flex;gap:6px;align-items:center;margin-inline-start:auto}
+.home .acts .btn.cardbtn{margin-inline-start:0;border-color:var(--line)}
+.home.hasth .links{grid-column:2/-1}
+.toolbar .chip{min-height:44px;padding:0 14px;font-size:16px}
+.toolbar select{min-height:44px}
+@media (max-width:520px){.home.hasth .links{grid-column:1/-1}.home .pp{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.home .links{gap:6px 12px}.home .acts{margin-inline-start:0;width:100%}.home .acts .btn.cardbtn{margin-inline-start:auto}.comm header{padding:12px 16px}.home{padding:12px 16px}}
 .ov{position:fixed;inset:0;background:rgba(10,16,28,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;overflow:auto}
 .dlg{max-width:520px;width:100%;padding:16px;max-height:100%;overflow:auto}.dlg img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:8px 0}.dlg p{margin:6px 0;font-size:15px;color:var(--muted)}.dlg .btn{min-height:48px;font-size:16px;width:auto}
 .more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:var(--surface);min-height:52px;font-weight:900;font-size:16px;color:var(--teal-ink)}
@@ -581,8 +588,8 @@ function homeRow(h){
   const drop=h.df?'<span class="tag drop">'+esc(t("dropped",{x:fmt(h.df-h.price)}))+'</span> <span class="facts">'+esc(t("was",{x:fmt(h.df)}))+'</span>':'';
   const ts=thumbSlug(h.plan), hi=H.indexOf(h), pk=S.pick.has(hi);
   return '<div class="home'+(ts?' hasth':'')+(pk?' picked':'')+'">'+(ts?'<img class="th" alt="" loading="lazy" decoding="async" width="104" height="58" src="'+IMGBASE+'s/'+ts+'.jpg" onerror="this.parentNode.classList.remove(\'hasth\');this.remove()">':'')+'<div><div class="addr">'+esc(h.addr)+'</div><div class="facts">'+esc(t("facts",{bd:h.bd,ba:h.ba,sf:num(h.sf),fl:t("story",{n:h.fl}).replace("{n}",h.fl),plan:h.plan}))+'</div></div>'+
-   (S.cash?'<div><div class="pay">'+m(h.price)+'</div><div class="price">'+t("taxins",{x:m(h.p.Cash)})+'</div></div>':'<div><div class="pay">'+m(pay(h))+'<small>'+esc(t("per_mo"))+'</small></div><div class="price">'+m(h.price)+'</div></div>')+
-   '<div class="links">'+(drop||'')+'<span class="facts">'+esc(closingLabel(h.coe))+(h.coe>TODAY?' <span class="est">'+esc(t("est"))+'</span>':'')+(h.coe<=TODAY?'<span class="tag">'+esc(t("ready_tag"))+'</span>':'')+'</span><label class="pick"><input type="checkbox" data-pick="'+hi+'"'+(pk?' checked':'')+'>'+esc(t("pick"))+'</label><button class="btn ghost cardbtn" type="button" data-card="'+hi+'">&#128247; '+esc(t("card"))+'</button></div></div>';
+   (S.cash?'<div class="pp"><div class="pay">'+m(h.price)+'</div><div class="price">'+t("taxins",{x:m(h.p.Cash)})+'</div></div>':'<div class="pp"><div class="pay">'+m(pay(h))+'<small>'+esc(t("per_mo"))+'</small></div><div class="price">'+m(h.price)+'</div></div>')+
+   '<div class="links">'+(drop||'')+'<span class="facts">'+esc(closingLabel(h.coe))+(h.coe>TODAY?' <span class="est">'+esc(t("est"))+'</span>':'')+(h.coe<=TODAY?'<span class="tag">'+esc(t("ready_tag"))+'</span>':'')+'</span><span class="acts"><label class="pick"><input type="checkbox" data-pick="'+hi+'"'+(pk?' checked':'')+'>'+esc(t("pick"))+'</label><button class="btn ghost cardbtn" type="button" data-card="'+hi+'">&#128247; '+esc(t("card"))+'</button></span></div></div>';
 }
 function summaryChips(){
   const full=AREAS.filter(a=>areaState(a)===2);
@@ -629,7 +636,7 @@ function results(app){
       groups.slice(0,S.commShown).forEach(G=>{
         const pays=G.a.map(x=>pay(x)),prs=G.a.map(x=>x.price), lim=S.shown[G.c.i]||2, vis=G.a.slice(0,lim);
         const rng=(arr,suffix)=>'<bdi dir="ltr">'+fmt(Math.min(...arr))+(Math.min(...arr)===Math.max(...arr)?'':' &ndash; '+fmt(Math.max(...arr)))+'</bdi>'+(suffix||'');
-        h+='<section class="card comm"><header><div><h3>'+esc(G.c.name)+ctags(G.c)+'</h3><div class="meta">'+esc(G.c.city)+', TX &middot; '+esc(t("comm_match",{n:G.a.length}))+'</div><a class="clink" href="'+mapsUrl(G.a[0])+'" target="_blank" rel="noopener">'+esc(t("view_map"))+' &#8599;</a></div>'+
+        h+='<section class="card comm"><header><div><h3>'+esc(G.c.name)+ctags(G.c)+'</h3><div class="meta">'+esc(G.c.city)+', TX &middot; '+esc(t("comm_match",{n:G.a.length}))+' &middot; <a class="clink" href="'+mapsUrl(G.a[0])+'" target="_blank" rel="noopener">'+esc(t("view_map"))+' &#8599;</a></div></div>'+
            '<div class="rng">'+(S.cash?'':rng(pays,esc(t("per_mo")))+'<br>')+rng(prs)+'</div></header>'+
            vis.map(homeRow).join("")+(G.a.length>lim?'<button class="more" data-more="'+G.c.i+'">'+esc(t("more_homes",{n:G.a.length-lim}))+'</button>':'')+'</section>';
       });
