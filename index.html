@@ -181,21 +181,23 @@ html[dir="rtl"] .help .btn{margin:4px 0 4px 8px}
 #printSheet .ps-top h1{font-size:17pt;font-weight:900;margin:0 0 3pt;color:#fff}
 #printSheet .ps-top p{margin:0;font-size:9.5pt;color:#D6DCEA}
 #printSheet .pc{border:1pt solid #D8DEE7;border-radius:8pt;overflow:hidden;margin:0 0 6pt;break-inside:avoid;page-break-inside:avoid}
-#printSheet .pch{background:var(--pn);color:#fff;font-weight:700;font-size:8pt;letter-spacing:.06em;text-transform:uppercase;padding:2.5pt 10pt}
+#printSheet .pch{background:var(--pn);color:#fff;font-weight:700;font-size:8pt;letter-spacing:.06em;text-transform:uppercase;padding:2.5pt 10pt;display:flex;justify-content:space-between;align-items:center;gap:8pt}
 #printSheet .pcb{display:flex;gap:9pt;padding:5pt 9pt;align-items:center}
 #printSheet .pci{width:.92in;height:.66in;object-fit:cover;object-position:center 62%;border-radius:6pt;flex:none;background:#E9EEF4}
-#printSheet .pcm{flex:1 1 0;min-width:0}
+#printSheet .pcm{flex:1 1 0;min-width:1.6in}
 #printSheet .pca{font-size:12pt;font-weight:900;line-height:1.15;direction:ltr;unicode-bidi:isolate}
 html[dir="rtl"] #printSheet .pca{text-align:right}
 #printSheet .pcc{font-size:9.5pt;font-weight:700;color:#5A6678;margin-top:1pt}
-#printSheet .pcp{display:flex;align-items:center;gap:5pt;white-space:nowrap;font-size:16pt;font-weight:900;color:var(--pp);margin-top:2pt;line-height:1.05}
+#printSheet .pcp{white-space:nowrap;font-size:16pt;font-weight:900;color:var(--pp);margin-top:2pt;line-height:1.05}
 #printSheet .pcl{font-size:7.5pt;font-weight:700;color:#5A6678;margin-top:2pt}
-#printSheet .pcd{display:inline-block;background:#FCE4E2;color:#B32620;font-weight:900;font-size:6.5pt;line-height:1.2;border-radius:5pt;padding:1.5pt 5pt;white-space:nowrap}
-#printSheet .pcg{display:grid;grid-template-columns:.95fr .6fr 1.5fr;gap:3pt;flex:0 0 3.15in}
+#printSheet .pcd{display:inline-block;background:#FCE4E2;color:#B32620;font-weight:900;font-size:7.5pt;line-height:1.25;letter-spacing:0;text-transform:none;border-radius:99pt;padding:.5pt 7pt;white-space:nowrap}
+#printSheet .pcg{display:grid;grid-template-columns:minmax(0,.95fr) auto minmax(0,1.5fr);gap:3pt;flex:0 1 3.15in;min-width:0}
+#printSheet .pcg div{min-width:0}
+#printSheet .pcg bdi{white-space:nowrap}
 #printSheet .pcg div{background:#F3F5F8;border-radius:5pt;padding:2.5pt 6pt}
 #printSheet .pcg span{display:block;font-size:6.5pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5A6678}
 #printSheet .pcg b small{font-size:7pt;font-weight:700;color:#5A6678}
-#printSheet .pcg b{display:block;font-size:9pt;line-height:1.2;font-weight:900;margin-top:1pt;overflow-wrap:anywhere}
+#printSheet .pcg b{display:block;font-size:9pt;line-height:1.2;font-weight:900;margin-top:1pt;overflow-wrap:normal}
 #printSheet .pf{text-align:end;flex:none}
 #printSheet .pf b{font-size:13pt;font-weight:900}
 #printSheet .pf .r{font-size:9pt;color:#D6DCEA;margin-bottom:2pt}
@@ -686,9 +688,8 @@ async function printList(list,sel){
   const sheet=$("#printSheet"); sheet.style.setProperty("--pn",CARD_C.navy); sheet.style.setProperty("--pp",S.cash?CARD_C.teal:CARD_C.pay);
   const card=h=>{const ts=thumbSlug(h.plan), mv=closingLabel(h.coe)+(h.coe>TODAY?" "+t("est"):"");
     const items=[S.cash?[t("card_taxins"),m(h.p.Cash)]:[t("card_price"),m(h.price)],[t("card_bd"),h.bd],[t("card_plan"),'<bdi>'+esc(h.plan)+'</bdi> &middot; '+esc(t("story",{n:h.fl}).replace("{n}",h.fl))],[t("card_size"),esc(t("card_sqft",{n:num(h.sf)}))],[t("card_ba"),h.ba],[t("card_move"),esc(closingLabel(h.coe))+(h.coe>TODAY?' <small>'+esc(t("est"))+'</small>':'')]];
-    return '<div class="pc"><div class="pch">'+esc(t("card_tag"))+' &middot; '+esc(C[h.c].name)+'</div><div class="pcb">'+(ts?'<img class="pci" alt="" src="'+IMGBASE+'l/'+ts+'.jpg">':'')+
-     '<div class="pcm"><div class="pca">'+esc(h.addr)+'</div><div class="pcc">'+esc(h.city)+', TX</div><div class="pcp"><span>'+(S.cash?m(h.price):m(pay(h))+esc(t("per_mo")))+'</span>'+
-     (h.df?'<span class="pcd">'+esc(t("dropped",{x:fmt(h.df-h.price)}))+'<br>('+esc(t("was",{x:fmt(h.df)}))+')</span>':'')+'</div><div class="pcl">'+esc(S.cash?t("card_cashp"):t("card_pay",{l:loanName(S.loan)}))+'</div></div>'+
+    return '<div class="pc"><div class="pch"><span>'+esc(t("card_tag"))+' &middot; '+esc(C[h.c].name)+'</span>'+(h.df?'<span class="pcd">'+esc(t("dropped",{x:fmt(h.df-h.price)}))+' ('+esc(t("was",{x:fmt(h.df)}))+')</span>':'')+'</div><div class="pcb">'+(ts?'<img class="pci" alt="" src="'+IMGBASE+'l/'+ts+'.jpg">':'')+
+     '<div class="pcm"><div class="pca">'+esc(h.addr)+'</div><div class="pcc">'+esc(h.city)+', TX</div><div class="pcp">'+(S.cash?m(h.price):m(pay(h))+esc(t("per_mo")))+'</div><div class="pcl">'+esc(S.cash?t("card_cashp"):t("card_pay",{l:loanName(S.loan)}))+'</div></div>'+
      '<div class="pcg">'+items.map(i=>'<div><span>'+esc(i[0])+'</span><b>'+i[1]+'</b></div>').join("")+'</div></div></div>';};
   sheet.innerHTML='<div class="ps-top"><div><h1>'+esc(t("pdf_title"))+'</h1><p>'+esc(head.replace(/[:：]\s*$/,""))+'</p><p>'+esc(t("card_upd",{d:DATA.updated}))+'</p></div>'+
    '<div class="pf"><b>'+esc(CONTACT.name)+'</b><div class="r">'+esc(t("title"))+', Lennar</div><div class="c"><bdi dir="ltr">'+esc(CONTACT.phone)+'</bdi></div><div class="c">'+esc(CONTACT.email)+'</div></div></div>'+top.map(card).join("")+
